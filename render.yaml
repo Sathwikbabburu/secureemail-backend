@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: secureemail-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app_1:app
+    envVars:
+      - key: DATABASE_URL
+        sync: false
